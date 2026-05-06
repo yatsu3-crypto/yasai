@@ -367,6 +367,155 @@ main {
   background: var(--sakura); color: white; border-color: var(--sakura);
 }
 /* 既存のセクションCSSの後に追加 */
+/* 栽培ガイド */
+.crop-guide {
+  background: linear-gradient(135deg, #f5ecd7 0%, #eef4e3 100%);
+  border: 1px solid var(--moss);
+  border-left: 4px solid var(--leaf-deep);
+  padding: 12px 14px;
+  border-radius: 3px;
+  margin-top: 12px;
+}
+.guide-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 8px;
+}
+.guide-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--leaf-deep);
+}
+.guide-days {
+  font-size: 11px; color: var(--soil-light);
+  font-family: 'DM Serif Display', serif; letter-spacing: 0.1em;
+}
+.guide-current {
+  background: white; padding: 8px 10px;
+  border-radius: 3px; margin-bottom: 8px;
+  border: 1px solid var(--moss);
+}
+.guide-current-label {
+  font-size: 10px; color: var(--leaf-deep);
+  letter-spacing: 0.15em; font-weight: 700;
+  margin-bottom: 4px;
+}
+.guide-current-task {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px; color: var(--soil-deep);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.guide-timeline {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px;
+}
+.guide-step {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(90,122,58,0.2);
+  line-height: 1.4;
+}
+.guide-step:last-child { border: none; }
+.guide-step.done { opacity: 0.4; }
+.guide-step.current { background: rgba(196,149,108,0.18); padding: 6px 8px; border-radius: 3px; border-bottom: none; }
+.guide-step-day {
+  font-family: 'DM Serif Display', serif;
+  color: var(--soil-light); min-width: 60px;
+  font-size: 11px; letter-spacing: 0.05em;
+  padding-top: 1px;
+}
+.guide-step.current .guide-step-day { color: var(--blossom); font-weight: 700; }
+.guide-step-text { flex: 1; color: var(--soil); }
+.guide-step.current .guide-step-text { color: var(--soil-deep); font-weight: 700; }
+.guide-warnings {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid rgba(184,92,56,0.3);
+  font-size: 11px; color: var(--warn);
+  line-height: 1.5;
+}
+.guide-warnings strong { font-family: 'Shippori Mincho', serif; }
+.guide-toggle {
+  background: none; border: none;
+  color: var(--leaf-deep); font-size: 11px;
+  cursor: pointer; padding: 4px 0;
+  font-family: 'Shippori Mincho', serif;
+  letter-spacing: 0.1em;
+}
+/* /栽培ガイド */
+
+/* ガイド編集 */
+.guide-edit-btn {
+  background: transparent; border: 1px solid var(--leaf-deep);
+  color: var(--leaf-deep); font-size: 11px;
+  padding: 4px 10px; border-radius: 3px;
+  cursor: pointer; margin-left: 6px;
+  font-family: 'Shippori Mincho', serif;
+  letter-spacing: 0.05em;
+}
+.guide-edit-btn:hover { background: var(--leaf-deep); color: var(--cream); }
+.step-editor {
+  background: white;
+  border: 1px solid var(--cream-dark);
+  border-radius: 3px;
+  padding: 8px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.step-editor input.day-input {
+  width: 70px; flex-shrink: 0;
+  padding: 6px;
+  text-align: center;
+  font-family: 'DM Serif Display', serif;
+}
+.step-editor input.task-input {
+  flex: 1; padding: 6px;
+}
+.step-del-btn {
+  background: var(--warn); color: white;
+  border: none; border-radius: 3px;
+  width: 28px; height: 28px;
+  cursor: pointer; flex-shrink: 0;
+  font-size: 14px;
+}
+.warning-editor {
+  display: flex; gap: 6px;
+  margin-bottom: 6px;
+}
+.warning-editor input {
+  flex: 1; padding: 6px;
+}
+.add-row-btn {
+  background: var(--cream); border: 1px dashed var(--soil-light);
+  color: var(--soil); padding: 8px;
+  width: 100%; border-radius: 3px;
+  cursor: pointer; font-family: 'Shippori Mincho', serif;
+  font-size: 12px; margin-top: 4px;
+}
+.add-row-btn:hover { background: var(--cream-dark); }
+.guide-edit-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cream-dark);
+}
+.guide-edit-section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--soil-deep); margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+.user-edited-mark {
+  display: inline-block;
+  font-size: 9px;
+  background: var(--gold); color: white;
+  padding: 1px 6px; border-radius: 8px;
+  margin-left: 6px;
+  letter-spacing: 0.1em;
+  font-family: 'Shippori Mincho', serif;
+  vertical-align: middle;
+}
+/* /ガイド編集 */
 .modal-bg {
   display: none;
   position: fixed; inset: 0;
@@ -517,12 +666,17 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--l
     <div class="beds-container" id="bedsContainer"></div>
 
     <div class="data-actions">
-      <h3>データ管理</h3>
+      <h3>データ管理 / 端末間で共有</h3>
+      <div id="syncStatus" style="font-size:12px; color:var(--soil); margin-bottom:10px; line-height:1.6;"></div>
       <div class="data-btn-row">
-        <button class="data-btn" onclick="exportData()">エクスポート</button>
-        <button class="data-btn" onclick="document.getElementById('importFile').click()">インポート</button>
-        <button class="data-btn" onclick="rolloverYear()">翌年へ繰越</button>
+        <button class="data-btn" onclick="shareData()" style="background:var(--leaf-deep); color:var(--cream); border-color:var(--leaf-deep);">📤 共有・AirDrop</button>
+        <button class="data-btn" onclick="exportData()">💾 ファイルに保存</button>
+        <button class="data-btn" onclick="document.getElementById('importFile').click()">📥 インポート</button>
+        <button class="data-btn" onclick="rolloverYear()">📅 翌年へ繰越</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+      <div style="font-size:11px; color:var(--soil-light); margin-top:8px; line-height:1.5;">
+        💡 iPhoneで「共有・AirDrop」を押すと共有シートが開き、Macに直接送れます
       </div>
     </div>
   </section>
@@ -573,6 +727,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--l
     <textarea id="sectionNote" placeholder="品種・間引き・追肥など"></textarea>
 
     <div id="historyBox"></div>
+    <div id="cropGuideBox"></div>
 
     <div class="btn-row">
       <button class="btn btn-ghost" onclick="clearSection()">空にする</button>
@@ -697,6 +852,37 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--l
   </div>
 </div>
 
+<!-- ガイド編集モーダル -->
+<div class="modal-bg" id="guideEditModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="guideEditTitle">栽培ガイドの編集</div>
+      <button class="close-btn" onclick="document.getElementById('guideEditModal').classList.remove('show')">×</button>
+    </div>
+
+    <label>栽培期間 (例: 約90〜120日)</label>
+    <input type="text" id="guidePeriod" placeholder="約○○〜○○日">
+
+    <div class="guide-edit-section">
+      <div class="guide-edit-section-title">📅 工程 (植付日からの日数)</div>
+      <div id="stepsEditor"></div>
+      <button class="add-row-btn" onclick="addGuideStep()">+ 工程を追加</button>
+    </div>
+
+    <div class="guide-edit-section">
+      <div class="guide-edit-section-title">⚠ 注意点</div>
+      <div id="warningsEditor"></div>
+      <button class="add-row-btn" onclick="addGuideWarning()">+ 注意点を追加</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-danger" id="resetGuideBtn" onclick="resetGuide()">デフォルトに戻す</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('guideEditModal').classList.remove('show')">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveGuide()">保存</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // ========== 作物データベース ==========
 // family = 科 (連作障害の判定に使用)
@@ -746,6 +932,529 @@ const CROPS = [
 
 const SEASONS = ['春','夏','秋','冬'];
 const BEDS = ['A畝','B畝','C畝'];
+
+// ========== 栽培ガイド ==========
+// 各作物の栽培カレンダー(植付日からの経過日数で管理)
+// steps: { day: 経過日数, task: 作業内容 }
+// warnings: 注意点(常時表示)
+const CROP_GUIDES = {
+  potato: {
+    name: 'ジャガイモ',
+    period: '約90〜120日',
+    steps: [
+      { day: 0,   task: '植付け。種芋は切り口を乾かし、深さ10cm・株間30cmで植える。芽を上向きに' },
+      { day: 14,  task: '発芽確認。出ない場合は植え直しを検討' },
+      { day: 25,  task: '芽かき: 1株から2〜3本を残して他は引き抜く(大きい芋にするため)' },
+      { day: 30,  task: '1回目の追肥+土寄せ。草丈10〜15cmが目安' },
+      { day: 50,  task: '2回目の追肥+土寄せ。蕾が見え始める頃。土寄せは合計5〜7cmに' },
+      { day: 60,  task: '開花。花は摘んでも摘まなくても可(摘むと収量わずかに増)' },
+      { day: 80,  task: '葉が黄変し始めたら水やりを控える' },
+      { day: 95,  task: '収穫期到来。茎葉が3分の2枯れたら晴天が2〜3日続いた日に掘る' },
+      { day: 110, task: '収穫した芋は風通しの良い日陰で1〜2日乾燥後、暗所で保存' }
+    ],
+    warnings: [
+      '緑化した芋・芽にはソラニン(毒)が含まれるため必ず除去',
+      'ナス科の連作は厳禁(2〜3年あける)。トマト・ナスの跡地も避ける',
+      '土寄せ不足だと芋が露出して緑化するので必ず実施',
+      'そうか病予防のため石灰の入れすぎ注意(pH6.0前後が適)'
+    ]
+  },
+  tomato: {
+    name: 'トマト',
+    period: '約100〜130日',
+    steps: [
+      { day: 0,   task: '定植。深植えせず、株間50cm。支柱を立てる' },
+      { day: 7,   task: '活着確認。倒れないよう仮支柱で固定' },
+      { day: 14,  task: '1回目の脇芽かき。主枝1本仕立てが基本' },
+      { day: 21,  task: '第1花房開花。確実に着果させるためトマトトーン or 軽く揺する' },
+      { day: 30,  task: '追肥開始(第1果が500円玉サイズで)。以降2週間ごと' },
+      { day: 45,  task: '誘引・脇芽かきを継続。草勢を見て追肥量を調整' },
+      { day: 60,  task: '色づき始め。水やりを控えめにすると糖度UP' },
+      { day: 70,  task: '収穫開始🍅 完熟で収穫' },
+      { day: 90,  task: '5〜6段目で摘心(支柱の高さに合わせて)' },
+      { day: 120, task: '収穫終了。樹が疲れたら早めに撤去' }
+    ],
+    warnings: [
+      'ナス科連作は3〜4年あける',
+      '尻腐れ病: カルシウム不足+水切れが原因。マルチング推奨',
+      '雨に弱い。雨よけがあると裂果・病気が激減',
+      '脇芽かきは晴れた日の午前中に(切り口が早く乾く)'
+    ]
+  },
+  cucumber: {
+    name: 'キュウリ',
+    period: '約60〜90日',
+    steps: [
+      { day: 0,   task: '定植。株間60cm。支柱・ネットを準備' },
+      { day: 10,  task: '活着確認。本葉5枚までの子づる・雌花は摘み取り、株を充実させる' },
+      { day: 20,  task: '親づるを支柱に誘引' },
+      { day: 30,  task: '1回目の追肥。子づるは葉2枚を残して摘心' },
+      { day: 40,  task: '収穫開始🥒 朝採りで20cm前後' },
+      { day: 50,  task: '追肥を2週ごとに継続。水切れさせない' },
+      { day: 70,  task: '収穫ピーク。取り遅れると株が疲れる' },
+      { day: 85,  task: '老化葉の除去。ベト病予防' }
+    ],
+    warnings: [
+      'ウリ科連作は2〜3年あける',
+      '水切れ厳禁。実が苦くなる・曲がる原因に',
+      'うどんこ病・ベト病に弱い。風通しを良く',
+      '一番果は早めに収穫して株を疲れさせない'
+    ]
+  },
+  eggplant: {
+    name: 'ナス',
+    period: '約120〜180日',
+    steps: [
+      { day: 0,   task: '定植。株間60cm。仮支柱を立てる' },
+      { day: 14,  task: '一番花の下2本の脇芽を残して、それより下は全て除去(3本仕立て)' },
+      { day: 21,  task: '一番果は小さいうちに収穫(株疲れ防止)' },
+      { day: 30,  task: '本支柱を立てて誘引。追肥開始' },
+      { day: 45,  task: '収穫期🍆 2週ごとの追肥を継続' },
+      { day: 90,  task: '草勢が落ちたら更新剪定(枝を1/3〜1/2に切戻し)' },
+      { day: 110, task: '更新後の秋ナス収穫🍆 「秋ナスは嫁に食わすな」の絶品期' },
+      { day: 150, task: '霜が降りる前に収穫終了' }
+    ],
+    warnings: [
+      'ナス科連作は4年以上あける(特に厳しい)',
+      '水と肥料を切らさない。実が硬く・色が悪くなる',
+      'テントウムシダマシ・アブラムシに注意',
+      '更新剪定は7月下旬〜8月上旬がベスト'
+    ]
+  },
+  edamame: {
+    name: '枝豆',
+    period: '約80〜110日',
+    steps: [
+      { day: 0,   task: '播種または定植。株間30cm。鳥害対策に不織布' },
+      { day: 14,  task: '本葉2〜3枚で間引き(1穴2本立ち)' },
+      { day: 25,  task: '本葉5枚で摘心(分枝を増やすため)' },
+      { day: 35,  task: '土寄せ。倒伏防止' },
+      { day: 50,  task: '開花期。水切れ厳禁(莢の数が決まる)' },
+      { day: 70,  task: '莢が膨らみ始める。水を多めに' },
+      { day: 80,  task: '収穫🫛 莢の8割が膨らんだら一気に収穫' }
+    ],
+    warnings: [
+      'マメ科連作は2〜3年あける',
+      'カメムシが最大の敵。開花〜収穫まで防虫ネット推奨',
+      '肥料(特に窒素)は控えめに。葉ばかり茂って実がつかない',
+      '収穫適期は短い(3〜5日)。タイミング逃さず'
+    ]
+  },
+  cabbage: {
+    name: 'キャベツ',
+    period: '約90〜120日',
+    steps: [
+      { day: 0,   task: '定植。株間40cm。防虫ネット必須' },
+      { day: 14,  task: '活着確認。アオムシ・コナガをチェック' },
+      { day: 25,  task: '1回目の追肥+中耕' },
+      { day: 45,  task: '結球開始。2回目の追肥' },
+      { day: 70,  task: '結球が充実。手で押して堅く締まったら収穫' },
+      { day: 90,  task: '収穫🥬 取り遅れると裂球するので注意' }
+    ],
+    warnings: [
+      'アブラナ科連作は1〜2年あける',
+      'アオムシ・コナガ・ヨトウムシ被害が深刻。ネット必須',
+      '根こぶ病予防に石灰でpH調整(6.5前後)',
+      '裂球を防ぐため、結球後は窒素を控える'
+    ]
+  },
+  radish: {
+    name: 'ダイコン',
+    period: '約60〜90日',
+    steps: [
+      { day: 0,   task: '直播き。1穴に3〜5粒、株間30cm。深く耕した土に' },
+      { day: 10,  task: '本葉2枚で1回目の間引き(2本に)' },
+      { day: 20,  task: '本葉6〜7枚で1本立ちに。追肥+土寄せ' },
+      { day: 40,  task: '根が太り始める。2回目の追肥' },
+      { day: 60,  task: '収穫期🥕 葉の付け根が地表に押し上がってきたら頃合い' },
+      { day: 75,  task: 'すが入る前に収穫完了' }
+    ],
+    warnings: [
+      'アブラナ科連作は1〜2年あける',
+      '又根防止のため、未熟堆肥・石ころは事前に除去',
+      'キスジノミハムシに注意。葉に小さな穴が多数なら防虫ネット',
+      'すが入りやすいので、収穫適期を逃さない'
+    ]
+  },
+  onion: {
+    name: '玉ねぎ',
+    period: '約180〜240日(秋植え)',
+    steps: [
+      { day: 0,   task: '定植(11月)。株間15cm、苗の白い部分が見える深さ' },
+      { day: 30,  task: '活着確認。霜柱対策で軽く土を押さえる' },
+      { day: 90,  task: '2月下旬: 1回目の追肥' },
+      { day: 120, task: '3月下旬: 2回目の追肥(これ以降の追肥はNG)' },
+      { day: 180, task: 'トウ立ちチェック。出たら早めに収穫' },
+      { day: 200, task: '葉が倒れ始める。1週間ほど待って収穫' },
+      { day: 210, task: '収穫🧅 晴天の日に。2〜3日畑で乾燥後、軒下で吊るす' }
+    ],
+    warnings: [
+      'ヒガンバナ科は連作可能だが、1年あけるのが無難',
+      '3月以降の追肥はトウ立ち・貯蔵性低下の原因',
+      'ベト病予防に風通しと水はけを確保',
+      '収穫が早すぎると貯蔵性が落ちる'
+    ]
+  },
+  carrot: {
+    name: '人参',
+    period: '約100〜130日',
+    steps: [
+      { day: 0,   task: '直播き。発芽まで乾燥させない(不織布べた掛け)' },
+      { day: 10,  task: '発芽確認。発芽が揃うまで乾燥注意' },
+      { day: 20,  task: '本葉2枚で1回目の間引き' },
+      { day: 35,  task: '本葉5〜6枚で2回目の間引き(株間10cm)+追肥' },
+      { day: 60,  task: '根が太り始める。中耕で根元に土寄せ(緑化防止)' },
+      { day: 100, task: '収穫期🥕 肩が見え始めたら頃合い' }
+    ],
+    warnings: [
+      '発芽が最大の難関。乾燥させない・覆土は薄く',
+      'キアゲハの幼虫が葉を食害。見つけ次第除去',
+      '又根防止のため未熟堆肥は避ける',
+      '取り遅れるとヒビ割れ・スが入る'
+    ]
+  },
+  hakusai: {
+    name: '白菜',
+    period: '約70〜90日',
+    steps: [
+      { day: 0,   task: '定植(8月下旬〜9月中旬)。株間45cm。防虫ネット必須' },
+      { day: 14,  task: '活着確認。害虫チェックを毎日' },
+      { day: 25,  task: '1回目の追肥+土寄せ' },
+      { day: 40,  task: '結球開始。2回目の追肥' },
+      { day: 70,  task: '手で押して堅く締まったら収穫🥬' },
+      { day: 80,  task: '霜が降りる前に外葉で頭を包んで縛ると越冬可' }
+    ],
+    warnings: [
+      'アブラナ科連作は1〜2年あける',
+      '定植時期が遅れると結球しない(温暖地で9月20日が限度)',
+      'アオムシ・ヨトウムシ・アブラムシ。ネット+定期確認',
+      '軟腐病: 水はけと風通しを確保'
+    ]
+  },
+  satsumaimo: {
+    name: 'サツマイモ',
+    period: '約120〜150日',
+    steps: [
+      { day: 0,   task: '挿し苗を斜め植え or 水平植え。株間30cm、畝高めに' },
+      { day: 14,  task: '活着確認。萎れていたら水やり' },
+      { day: 30,  task: '雑草取り。以降は基本放任' },
+      { day: 60,  task: 'つる返し1回目(根が出ないように)' },
+      { day: 90,  task: 'つる返し2回目' },
+      { day: 120, task: '試し掘り。芋のサイズを確認' },
+      { day: 140, task: '収穫🍠 霜が降りる前、晴天続きの日に' },
+      { day: 145, task: '掘った芋は新聞紙に包み、室温で2週間追熟させて甘さUP' }
+    ],
+    warnings: [
+      '連作可能だが、肥料(特に窒素)は控えめに。つるボケの原因',
+      '収穫後すぐは甘くない。最低2週間の追熟が必要',
+      '寒さに弱い。霜にあたると傷み貯蔵性が落ちる',
+      '貯蔵は13〜15℃。冷蔵庫NG'
+    ]
+  },
+  corn: {
+    name: 'トウモロコシ',
+    period: '約90〜100日',
+    steps: [
+      { day: 0,   task: '直播き or 定植。株間30cm、複数列で植える(受粉率UP)' },
+      { day: 14,  task: '本葉3〜4枚で間引き(1本立ち)' },
+      { day: 30,  task: '追肥+土寄せ。倒伏防止' },
+      { day: 50,  task: '雄穂が出る。アワノメイガ予防の薬剤散布タイミング' },
+      { day: 60,  task: '雌穂(ひげ)が出る。1株1本に絞る(下の穂はヤングコーンで収穫)' },
+      { day: 85,  task: 'ひげが茶色く枯れたら収穫🌽 朝採り厳守' }
+    ],
+    warnings: [
+      '連作可能だが、最低2列以上で植えないと受粉しない',
+      'アワノメイガが最大の敵。雄穂が出たら要注意',
+      '収穫後は時間とともに甘みが落ちる。朝採りすぐ茹でるのが理想',
+      '乾燥に弱い。開花〜収穫期は水切れ厳禁'
+    ]
+  },
+  spinach: {
+    name: 'ほうれん草',
+    period: '約30〜50日',
+    steps: [
+      { day: 0,   task: '直播き。条間20cm、すじ蒔き。発芽まで乾燥注意' },
+      { day: 7,   task: '発芽確認' },
+      { day: 14,  task: '本葉2枚で間引き(株間3〜4cm)' },
+      { day: 25,  task: '本葉5枚で2回目間引き(株間6〜10cm)+追肥' },
+      { day: 40,  task: '草丈20〜25cmで収穫🌿' }
+    ],
+    warnings: [
+      '酸性土壌に弱い。植付前に苦土石灰でpH6.5〜7.0に調整',
+      '春〜夏まきは抽苔しやすい。秋まきが基本',
+      'ベト病に注意。風通しを良く'
+    ]
+  }
+};
+
+function getEffectiveGuide(cropId) {
+  // ユーザー編集版があればそれを優先、なければデフォルト
+  if (state.userGuides && state.userGuides[cropId]) {
+    return { ...state.userGuides[cropId], _userEdited: true };
+  }
+  if (CROP_GUIDES[cropId]) {
+    return { ...CROP_GUIDES[cropId], _userEdited: false };
+  }
+  return null;
+}
+
+function getCropName(cropId) {
+  const crop = CROPS.find(c => c.id === cropId);
+  return crop ? crop.name : cropId;
+}
+
+function renderCropGuide(cropId, plantDate) {
+  const box = document.getElementById('cropGuideBox');
+  if (!cropId) { box.innerHTML = ''; return; }
+  const guide = getEffectiveGuide(cropId);
+  const cropName = getCropName(cropId);
+
+  // ガイドが無い場合は「作成する」ボタンを出す
+  if (!guide) {
+    box.innerHTML = `
+      <div class="crop-guide" style="text-align:center; padding:14px;">
+        <div style="font-family:'Shippori Mincho',serif; color:var(--soil); margin-bottom:10px;">
+          ${cropName}の栽培ガイドはまだありません
+        </div>
+        <button class="guide-edit-btn" onclick="openGuideEditor('${cropId}')">
+          ✏ 自分で作成する
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const days = plantDate
+    ? Math.floor((new Date() - new Date(plantDate)) / (1000*60*60*24))
+    : null;
+
+  // 現在のステップを判定
+  let currentIdx = -1;
+  if (days !== null && days >= 0) {
+    for (let i = guide.steps.length - 1; i >= 0; i--) {
+      if (days >= guide.steps[i].day) {
+        // 次のステップとの距離で「現在」を判定
+        const next = guide.steps[i+1];
+        if (!next || days < next.day) {
+          currentIdx = i;
+          break;
+        }
+      }
+    }
+    // 植付直後でまだdayが0未満の場合の対応
+    if (currentIdx === -1 && days >= 0) currentIdx = 0;
+  }
+
+  let currentTaskHTML = '';
+  if (currentIdx >= 0 && days !== null) {
+    const step = guide.steps[currentIdx];
+    const next = guide.steps[currentIdx + 1];
+    let label = `植付け${days}日目 ・ 現在の作業`;
+    if (next) {
+      const daysToNext = next.day - days;
+      if (daysToNext > 0) label += ` (次まで約${daysToNext}日)`;
+    }
+    currentTaskHTML = `
+      <div class="guide-current">
+        <div class="guide-current-label">${label}</div>
+        <div class="guide-current-task">${step.task}</div>
+      </div>
+    `;
+  } else if (days === null) {
+    currentTaskHTML = `
+      <div class="guide-current">
+        <div class="guide-current-label">植付日を入力すると現在の作業を表示します</div>
+      </div>
+    `;
+  }
+
+  const timelineHTML = guide.steps.map((s, i) => {
+    let cls = '';
+    if (currentIdx >= 0) {
+      if (i < currentIdx) cls = 'done';
+      else if (i === currentIdx) cls = 'current';
+    }
+    return `
+      <div class="guide-step ${cls}">
+        <span class="guide-step-day">DAY ${s.day}</span>
+        <span class="guide-step-text">${s.task}</span>
+      </div>
+    `;
+  }).join('');
+
+  const warningsHTML = guide.warnings.length ? `
+    <div class="guide-warnings">
+      <strong>⚠ 注意点</strong><br>
+      ${guide.warnings.map(w => '・ ' + w).join('<br>')}
+    </div>
+  ` : '';
+
+  box.innerHTML = `
+    <div class="crop-guide">
+      <div class="guide-head">
+        <span class="guide-title">📖 ${cropName} 栽培ガイド${guide._userEdited ? '<span class="user-edited-mark">編集済</span>' : ''}</span>
+        <span class="guide-days">${guide.period}</span>
+      </div>
+      ${currentTaskHTML}
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="guide-toggle" onclick="toggleGuideTimeline()">▼ 全工程を表示/非表示</button>
+        <button class="guide-edit-btn" onclick="openGuideEditor('${cropId}')">✏ 編集</button>
+      </div>
+      <div class="guide-timeline" id="guideTimeline" style="display:none;">
+        ${timelineHTML}
+      </div>
+      ${warningsHTML}
+    </div>
+  `;
+}
+
+function toggleGuideTimeline() {
+  const t = document.getElementById('guideTimeline');
+  t.style.display = t.style.display === 'none' ? 'flex' : 'none';
+}
+
+// ========== ガイド編集 ==========
+let editingGuideId = null;
+let editingSteps = [];
+let editingWarnings = [];
+
+function openGuideEditor(cropId) {
+  editingGuideId = cropId;
+  const cropName = getCropName(cropId);
+  const guide = getEffectiveGuide(cropId);
+
+  document.getElementById('guideEditTitle').textContent = `${cropName} のガイドを編集`;
+
+  if (guide) {
+    document.getElementById('guidePeriod').value = guide.period || '';
+    editingSteps = guide.steps.map(s => ({ ...s }));
+    editingWarnings = [...guide.warnings];
+  } else {
+    document.getElementById('guidePeriod').value = '';
+    editingSteps = [{ day: 0, task: '植付け' }];
+    editingWarnings = [];
+  }
+
+  // デフォルトに戻すボタンは、ユーザー編集版がある時だけ表示
+  document.getElementById('resetGuideBtn').style.display =
+    (state.userGuides && state.userGuides[cropId]) ? 'block' : 'none';
+
+  renderStepsEditor();
+  renderWarningsEditor();
+  document.getElementById('guideEditModal').classList.add('show');
+}
+
+function renderStepsEditor() {
+  // 日数順にソート
+  editingSteps.sort((a, b) => (a.day || 0) - (b.day || 0));
+  const c = document.getElementById('stepsEditor');
+  c.innerHTML = editingSteps.map((s, i) => `
+    <div class="step-editor">
+      <input type="number" class="day-input" value="${s.day}"
+             onchange="updateStepDay(${i}, this.value)" min="0">
+      <input type="text" class="task-input" value="${escapeHtml(s.task)}"
+             onchange="updateStepTask(${i}, this.value)" placeholder="作業内容">
+      <button class="step-del-btn" onclick="removeStep(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function renderWarningsEditor() {
+  const c = document.getElementById('warningsEditor');
+  c.innerHTML = editingWarnings.map((w, i) => `
+    <div class="warning-editor">
+      <input type="text" value="${escapeHtml(w)}"
+             onchange="updateWarning(${i}, this.value)" placeholder="注意点">
+      <button class="step-del-btn" onclick="removeWarning(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function updateStepDay(idx, val) {
+  editingSteps[idx].day = parseInt(val) || 0;
+}
+
+function updateStepTask(idx, val) {
+  editingSteps[idx].task = val;
+}
+
+function updateWarning(idx, val) {
+  editingWarnings[idx] = val;
+}
+
+function addGuideStep() {
+  const lastDay = editingSteps.length ? editingSteps[editingSteps.length-1].day : 0;
+  editingSteps.push({ day: lastDay + 7, task: '' });
+  renderStepsEditor();
+}
+
+function removeStep(idx) {
+  editingSteps.splice(idx, 1);
+  renderStepsEditor();
+}
+
+function addGuideWarning() {
+  editingWarnings.push('');
+  renderWarningsEditor();
+}
+
+function removeWarning(idx) {
+  editingWarnings.splice(idx, 1);
+  renderWarningsEditor();
+}
+
+function saveGuide() {
+  // 空のステップ・警告を除外
+  const cleanSteps = editingSteps
+    .filter(s => s.task && s.task.trim())
+    .map(s => ({ day: parseInt(s.day) || 0, task: s.task.trim() }))
+    .sort((a, b) => a.day - b.day);
+  const cleanWarnings = editingWarnings
+    .map(w => (w || '').trim())
+    .filter(w => w);
+
+  if (cleanSteps.length === 0) {
+    alert('工程を最低1つは入力してください');
+    return;
+  }
+
+  if (!state.userGuides) state.userGuides = {};
+  state.userGuides[editingGuideId] = {
+    name: getCropName(editingGuideId),
+    period: document.getElementById('guidePeriod').value || '',
+    steps: cleanSteps,
+    warnings: cleanWarnings
+  };
+  saveState();
+
+  // モーダルが開いている区画モーダルがあればガイドを再描画
+  const sec = (editingBed !== null && editingSection !== null)
+    ? state.beds[editingBed][editingSection] : null;
+  if (sec) renderCropGuide(editingGuideId, sec.plantDate);
+
+  document.getElementById('guideEditModal').classList.remove('show');
+}
+
+function resetGuide() {
+  if (!confirm('このガイドの編集内容を削除してデフォルトに戻しますか?')) return;
+  if (state.userGuides) delete state.userGuides[editingGuideId];
+  saveState();
+  // ガイドを再描画
+  const sec = (editingBed !== null && editingSection !== null)
+    ? state.beds[editingBed][editingSection] : null;
+  if (sec) renderCropGuide(editingGuideId, sec.plantDate);
+  document.getElementById('guideEditModal').classList.remove('show');
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+// ========== /ガイド編集 ==========
+
 const SECTIONS_PER_BED = 7;
 
 // ========== 状態 ==========
@@ -766,6 +1475,7 @@ function loadState() {
     if (raw) {
       const s = JSON.parse(raw);
       if (!s.planters) s.planters = [];
+      if (!s.userGuides) s.userGuides = {};
       // 区画数の変更に対応(8→7など)
       s.beds = s.beds.map((bed, bi) => {
         if (bed.length === SECTIONS_PER_BED) return bed;
@@ -793,12 +1503,31 @@ function loadState() {
     beds: BEDS.map(() => Array(SECTIONS_PER_BED).fill(null).map(() => ({ crop:null, plantDate:null, note:'' }))),
     history: [],
     harvests: [],
-    planters: []
+    planters: [],
+    userGuides: {}
   };
 }
 
 function saveState() {
+  state.lastModified = new Date().toISOString();
   localStorage.setItem('gardenPlanner', JSON.stringify(state));
+  renderSyncStatus();
+}
+
+function renderSyncStatus() {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  const modified = state.lastModified ? new Date(state.lastModified) : null;
+  const exported = state.lastExported ? new Date(state.lastExported) : null;
+  const fmt = (d) => d ? `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '—';
+  const needsExport = modified && (!exported || modified > exported);
+  el.innerHTML = `
+    <div>最終更新: ${fmt(modified)}</div>
+    <div style="color:${needsExport?'var(--warn)':'var(--soil-light)'};">
+      最終エクスポート: ${fmt(exported)}
+      ${needsExport ? ' <strong>⚠ 未エクスポート</strong>' : ''}
+    </div>
+  `;
 }
 
 // ========== レンダリング ==========
@@ -1004,6 +1733,10 @@ function openSection(bi, si) {
   document.getElementById('sectionNote').value = sec.note || '';
   renderCropGrid();
   renderHistoryBox(bi, si);
+  renderCropGuide(selectedCrop, sec.plantDate);
+  // 植付日を変更したときもガイドを更新
+  const dateInput = document.getElementById('plantDate');
+  dateInput.oninput = () => renderCropGuide(selectedCrop, dateInput.value);
   document.getElementById('sectionModal').classList.add('show');
 }
 
@@ -1012,16 +1745,25 @@ function renderCropGrid() {
   const seasonCrops = CROPS.filter(c => c.seasons.includes(currentSeason));
   const otherCrops = CROPS.filter(c => !c.seasons.includes(currentSeason));
   const ordered = [...seasonCrops, ...otherCrops];
-  document.getElementById('cropGrid').innerHTML = ordered.map(c => `
+  document.getElementById('cropGrid').innerHTML = ordered.map(c => {
+    const hasDefault = !!CROP_GUIDES[c.id];
+    const hasUser = state.userGuides && state.userGuides[c.id];
+    let mark = '';
+    if (hasUser) mark = '<span style="font-size:9px; color:var(--gold); display:block;">✏</span>';
+    else if (hasDefault) mark = '<span style="font-size:9px; color:var(--leaf-deep); display:block;">📖</span>';
+    return `
     <div class="crop-btn ${selectedCrop===c.id?'selected':''}" onclick="selectCrop('${c.id}')">
-      <span class="e">${c.icon}</span>${c.name}
+      <span class="e">${c.icon}</span>${c.name}${mark}
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function selectCrop(id) {
   selectedCrop = id;
   renderCropGrid();
+  const dateInput = document.getElementById('plantDate');
+  renderCropGuide(id, dateInput.value);
 }
 
 function renderHistoryBox(bi, si) {
@@ -1126,14 +1868,61 @@ function deleteHarvest(idx) {
 }
 
 // ========== データ管理 ==========
-function exportData() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+function getExportFilename() {
+  const d = new Date();
+  const ts = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+  return `garden_${state.year}_${ts}.json`;
+}
+
+function getExportBlob() {
+  // エクスポート時刻を記録してから出力
+  state.lastExported = new Date().toISOString();
+  localStorage.setItem('gardenPlanner', JSON.stringify(state));
+  renderSyncStatus();
+  return new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+}
+
+// 共有シート(AirDrop・メッセージ・メール等)を起動
+async function shareData() {
+  const filename = getExportFilename();
+  const blob = getExportBlob();
+  const file = new File([blob], filename, { type: 'application/json' });
+
+  // Web Share API Level 2 (ファイル共有)が使えるか確認
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: '家庭菜園データ',
+        text: `${state.year}年の作付けデータ`
+      });
+      // 共有が完了したかどうかは取れないので、押した時点で記録済みとする
+    } catch (err) {
+      // ユーザーがキャンセルした場合などはエラーになる
+      if (err.name !== 'AbortError') {
+        alert('共有できませんでした: ' + err.message + '\n「ファイルに保存」をお試しください');
+      }
+    }
+  } else {
+    // Web Share APIが使えない場合(主にPCブラウザ)はダウンロードにフォールバック
+    alert('この環境では共有シートが使えません。代わりにファイル保存します。');
+    triggerDownload(blob, filename);
+  }
+}
+
+function triggerDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `garden_${state.year}_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function exportData() {
+  const filename = getExportFilename();
+  const blob = getExportBlob();
+  triggerDownload(blob, filename);
 }
 
 function importData(e) {
@@ -1144,8 +1933,12 @@ function importData(e) {
     try {
       const data = JSON.parse(ev.target.result);
       if (!data.beds || !Array.isArray(data.beds)) throw new Error('形式が違います');
-      if (!confirm('現在のデータを上書きしますか?')) return;
+      // インポート元の最終更新時刻を表示
+      const importedDate = data.lastModified ? new Date(data.lastModified).toLocaleString('ja-JP') : '不明';
+      if (!confirm(`このファイルの最終更新: ${importedDate}\n現在のデータを上書きしますか?`)) return;
       state = data;
+      // インポート直後はエクスポート済みとみなす(同じ内容なので)
+      state.lastExported = new Date().toISOString();
       saveState();
       renderAll();
       alert('インポート完了');
@@ -1433,6 +2226,7 @@ function renderAll() {
   renderPlan();
   renderWarn();
   renderHarvest();
+  renderSyncStatus();
 }
 
 // モーダル背景クリックで閉じる
